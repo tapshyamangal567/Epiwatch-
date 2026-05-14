@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlobalLoadingBar, SkeletonCard, SkeletonMap, SkeletonTable } from '../components/Skeleton';
-import { MapContainer, TileLayer, CircleMarker, Popup, useMap, Marker } from 'react-leaflet';
+import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './RiskMap.css';
 import L from 'leaflet';
@@ -93,23 +93,6 @@ const FALLBACK = [
    growth_rate:3,vaccination_pct:91,r0:0.81,
    color:"#10b981",radius:10}
 ];
-
-const CONTINENT_LABELS = [
-  { name: 'North America', position: [45, -102] },
-  { name: 'South America', position: [-18, -60] },
-  { name: 'Europe', position: [54, 15] },
-  { name: 'Africa', position: [2, 20] },
-  { name: 'Asia', position: [36, 88] },
-  { name: 'Australia', position: [-25, 134] },
-  { name: 'Antarctica', position: [-78, 20] },
-];
-
-const continentLabelIcon = (name) => L.divIcon({
-  className: 'continent-label-marker',
-  html: `<span>${name}</span>`,
-  iconSize: [130, 28],
-  iconAnchor: [65, 14],
-});
 
 function ChangeView({ center, zoom }) {
   const map = useMap();
@@ -251,21 +234,10 @@ export default function RiskMap() {
           >
             <ChangeView center={mapCenter} zoom={mapZoom} />
             <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              attribution='&copy; <a href="https://carto.com/attributions">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+              url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
             />
 
-            {CONTINENT_LABELS.map((continent) => (
-              <Marker
-                key={continent.name}
-                position={continent.position}
-                icon={continentLabelIcon(continent.name)}
-                interactive={false}
-                keyboard={false}
-              />
-            ))}
-              
-              
             {regions.map((region) => (
               <React.Fragment key={region.id}>
                 {region.risk_level === "High" && (
