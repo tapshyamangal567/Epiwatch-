@@ -8,3 +8,28 @@
   background: #f8fafc !important;
 }
 
+.high-risk-pulse-ring {
+  animation: high-risk-map-pulse 1.8s ease-out infinite;
+  transform-origin: center;
+}
+
+@keyframes high-risk-map-pulse {
+  0% {
+    fill-opacity: 0.24;
+    stroke-opacity: 0.6;
+    stroke-width: 2;
+  }
+
+  70% {
+    fill-opacity: 0.04;
+    stroke-opacity: 0.08;
+    stroke-width: 9;
+  }
+
+  100% {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+    stroke-width: 10;
+  }
+}
+
