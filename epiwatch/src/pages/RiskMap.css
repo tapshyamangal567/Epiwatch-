@@ -8,3 +8,79 @@
   background: #f8fafc !important;
 }
 
+/* ── D-pad navigation controls ─────────────────────────────────────── */
+
+/* Wrapper: 3×2 grid, bottom-right, no background */
+.map-dpad {
+  position: absolute;
+  bottom: 38px;
+  right: 12px;
+  z-index: 900;
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(2, 34px);
+  gap: 5px;
+  pointer-events: none; /* pass-through by default; each btn re-enables */
+}
+
+/* Individual directional button */
+.map-dpad-btn {
+  pointer-events: all;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30);
+  transition:
+    background  0.2s ease,
+    border-color 0.2s ease,
+    box-shadow  0.2s ease,
+    transform   0.15s ease,
+    color       0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 0;
+}
+
+.map-dpad-btn:hover {
+  background: rgba(59, 130, 246, 0.68);
+  border-color: rgba(99, 160, 255, 0.50);
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.42);
+  color: #fff;
+  transform: scale(1.10);
+}
+
+.map-dpad-btn:active {
+  transform: scale(0.90);
+  box-shadow: 0 1px 6px rgba(59, 130, 246, 0.25);
+}
+
+.map-dpad-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Responsive — slightly smaller on mobile */
+@media (max-width: 640px) {
+  .map-dpad {
+    grid-template-columns: repeat(3, 28px);
+    grid-template-rows: repeat(2, 28px);
+    gap: 4px;
+    bottom: 28px;
+    right: 8px;
+  }
+
+  .map-dpad-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+  }
+}

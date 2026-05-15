@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import './RiskMap.css';
 import L from 'leaflet';
 import clsx from 'clsx';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
 
 // Fix Leaflet icon issue
 delete L.Icon.Default.prototype._getIconUrl;
@@ -100,6 +100,46 @@ function ChangeView({ center, zoom }) {
     duration: 1.5
   });
   return null;
+}
+
+// 4-directional D-pad controls — bottom-right corner of the map
+function MapNavControls() {
+  const map = useMap();
+
+  const PAN = 220;
+  const panUp    = () => map.panBy([ 0,   -PAN], { animate: true, duration: 0.45 });
+  const panDown  = () => map.panBy([ 0,    PAN], { animate: true, duration: 0.45 });
+  const panLeft  = () => map.panBy([-PAN,  0  ], { animate: true, duration: 0.45 });
+  const panRight = () => map.panBy([ PAN,  0  ], { animate: true, duration: 0.45 });
+
+  // Prevent clicks from triggering map drag/selection
+  const stop = (e) => e.stopPropagation();
+
+  return (
+    <div
+      className="map-dpad"
+      onMouseDown={stop}
+      onPointerDown={stop}
+    >
+      {/* Row 1 — Up centred in middle column */}
+      <span />  {/* col 1 empty */}
+      <button id="map-pan-up"    className="map-dpad-btn" onClick={panUp}    aria-label="Pan up"    title="Pan up">
+        <ChevronUp    size={18} strokeWidth={2.5} />
+      </button>
+      <span />  {/* col 3 empty */}
+
+      {/* Row 2 — Left · Down · Right */}
+      <button id="map-pan-left"  className="map-dpad-btn" onClick={panLeft}  aria-label="Pan left"  title="Pan left">
+        <ChevronLeft  size={18} strokeWidth={2.5} />
+      </button>
+      <button id="map-pan-down"  className="map-dpad-btn" onClick={panDown}  aria-label="Pan down"  title="Pan down">
+        <ChevronDown  size={18} strokeWidth={2.5} />
+      </button>
+      <button id="map-pan-right" className="map-dpad-btn" onClick={panRight} aria-label="Pan right" title="Pan right">
+        <ChevronRight size={18} strokeWidth={2.5} />
+      </button>
+    </div>
+  );
 }
 
 export default function RiskMap() {
@@ -229,6 +269,7 @@ export default function RiskMap() {
             scrollWheelZoom={true}
           >
             <ChangeView center={mapCenter} zoom={mapZoom} />
+            <MapNavControls />
             <TileLayer
               attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
               url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
