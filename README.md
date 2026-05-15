@@ -160,3 +160,12 @@ npm run dev
   <p><i>EpiWatch — Predicting tomorrow's outbreaks, today.</i></p>
   <p>Built for the <b>CodeCure AI Hackathon (Track C)</b></p>
 </div>
+## contributing
+we welcome contributions from the open-source community 
+steps to contribute 
+1.Fork the repository
+2.Creat a new Branch 
+3.Make your changes
+4.Commit your changes
+5.Push your changes
+6.Create a pull request 
