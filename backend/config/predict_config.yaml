@@ -1,0 +1,42 @@
+country_baselines:
+  India:
+    total_beds: 1900000
+    icu_beds: 95000
+    current_occupancy: 0.65
+    daily_growth: 0.015
+  
+  USA:
+    total_beds: 920000
+    icu_beds: 105000
+    current_occupancy: 0.72
+    daily_growth: 0.008
+
+  Brazil:
+    total_beds: 490000
+    icu_beds: 45000
+    current_occupancy: 0.58
+    daily_growth: 0.021
+
+  UK:
+    total_beds: 140000
+    icu_beds: 5900
+    current_occupancy: 0.85
+    daily_growth: 0.005
+
+  Germany:
+    total_beds: 660000
+    icu_beds: 28000
+    current_occupancy: 0.60
+    daily_growth: 0.007
+    
+  South Africa:
+    total_beds: 110000
+    icu_beds: 6000
+    current_occupancy: 0.55
+    daily_growth: 0.018
+
+  Japan:
+    total_beds: 1500000
+    icu_beds: 15000
+    current_occupancy: 0.40
+    daily_growth: 0.002

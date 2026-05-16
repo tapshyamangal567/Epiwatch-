@@ -52,3 +52,7 @@ backend/.env
 # Database
 *.db
 *.sqlite3
+
+# Directories
+models/
+

@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import List, Dict, Any
+from utils.utils import load_config
 
 router = APIRouter(prefix="/chat", tags=["chatbot"])
 
@@ -12,24 +13,10 @@ class ChatResponse(BaseModel):
     data: Dict[str, Any] = {}
     suggestions: List[str] = []
 
-HOTSPOT_DATA = {
-    "mumbai": {"risk": 89, "country": "India", "growth": 52, "r0": 1.82},
-    "sao_paulo": {"risk": 90, "country": "Brazil", "growth": 44, "r0": 1.68},
-    "jakarta": {"risk": 90, "country": "Indonesia", "growth": 16, "r0": 1.22},
-    "gauteng": {"risk": 89, "country": "South Africa", "growth": 38, "r0": 1.55},
-    "dhaka": {"risk": 89, "country": "Bangladesh", "growth": 27, "r0": 1.41}
-}
-
-COUNTRY_DATA = {
-    "india": {"cases": 2100000, "growth": 47, "vacc": 72, "r0": 1.68, "risk": 81},
-    "usa": {"cases": 1200000, "growth": 18, "vacc": 85, "r0": 1.34, "risk": 62},
-    "brazil": {"cases": 890000, "growth": 31, "vacc": 68, "r0": 1.51, "risk": 74},
-    "uk": {"cases": 190000, "growth": 8, "vacc": 88, "r0": 0.94, "risk": 38},
-    "japan": {"cases": 55000, "growth": 3, "vacc": 91, "r0": 0.81, "risk": 21},
-    "germany": {"cases": 210000, "growth": 11, "vacc": 86, "r0": 1.08, "risk": 42},
-    "france": {"cases": 240000, "growth": 13, "vacc": 82, "r0": 1.19, "risk": 49},
-    "south africa": {"cases": 340000, "growth": 28, "vacc": 45, "r0": 1.44, "risk": 71}
-}
+# Loading the country wise data for the chatbot
+config = load_config("chatbot_config.yaml")
+HOTSPOT_DATA = config.get("hotspot_data", {})
+COUNTRY_DATA = config.get("country_data", {})
 
 def handle_highest_risk(message: str) -> dict:
     response_text = (
