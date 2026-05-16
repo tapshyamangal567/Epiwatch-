@@ -1,0 +1,31 @@
+hotspot_data:
+  - region: Mumbai Metro
+    country: India
+    features: [1200, 1150, 0.52, 1.82, 0.68, 20800, 0.18, 8.2, 72, 0.5]
+  - region: Sao Paulo
+    country: Brazil
+    features: [980, 940, 0.44, 1.68, 0.71, 46300, 0.15, 7.1, 68, 0.8]
+  - region: Gauteng
+    country: South Africa
+    features: [820, 790, 0.38, 1.55, 0.44, 15200, 0.21, 5.3, 61, 0.3]
+  - region: Rio de Janeiro
+    country: Brazil
+    features: [650, 620, 0.31, 1.48, 0.69, 17400, 0.13, 6.8, 65, 0.7]
+  - region: Dhaka
+    country: Bangladesh
+    features: [540, 510, 0.27, 1.41, 0.41, 22400, 0.19, 4.2, 55, 0.2]
+  - region: Lagos
+    country: Nigeria
+    features: [380, 360, 0.19, 1.29, 0.38, 15300, 0.16, 3.8, 48, 0.2]
+  - region: Jakarta
+    country: Indonesia
+    features: [320, 305, 0.16, 1.22, 0.63, 34500, 0.12, 5.9, 52, 0.6]
+  - region: Karachi
+    country: Pakistan
+    features: [280, 265, 0.14, 1.18, 0.39, 16100, 0.11, 4.5, 49, 0.3]
+  - region: New York
+    country: USA
+    features: [440, 420, 0.11, 1.12, 0.87, 20200, 0.08, 9.2, 58, 1.8]
+  - region: Mexico City
+    country: Mexico
+    features: [200, 190, 0.09, 1.07, 0.62, 21600, 0.07, 6.1, 51, 0.8]

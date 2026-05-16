@@ -4,6 +4,8 @@ import pandas as pd
 from datetime import datetime, timedelta
 from ml.loader import get_model
 
+from utils.utils import load_config
+
 router = APIRouter(prefix="/predict", tags=["Predict"])
 
 class R0Input(BaseModel):
@@ -59,16 +61,9 @@ def predict_hospital_load(country: str = "India"):
     """Predict ICU and hospital bed demand over the next 30 days based on current trends."""
     try:
         # Mocking sophisticated data generation since real models require specific inputs
-        # Baseline capacities for various countries
-        country_baselines = {
-            "India": {"total_beds": 1900000, "icu_beds": 95000, "current_occupancy": 0.65, "daily_growth": 0.015},
-            "USA": {"total_beds": 920000, "icu_beds": 105000, "current_occupancy": 0.72, "daily_growth": 0.008},
-            "Brazil": {"total_beds": 490000, "icu_beds": 45000, "current_occupancy": 0.58, "daily_growth": 0.021},
-            "UK": {"total_beds": 140000, "icu_beds": 5900, "current_occupancy": 0.85, "daily_growth": 0.005},
-            "Germany": {"total_beds": 660000, "icu_beds": 28000, "current_occupancy": 0.60, "daily_growth": 0.007},
-            "South Africa": {"total_beds": 110000, "icu_beds": 6000, "current_occupancy": 0.55, "daily_growth": 0.018},
-            "Japan": {"total_beds": 1500000, "icu_beds": 15000, "current_occupancy": 0.40, "daily_growth": 0.002}
-        }
+        # Load baseline capacities for many countries
+        config = load_config("predict_config.yaml")
+        country_baselines = config.get("country_baselines", {})
         
         # Default to a generic profile if country not found
         base = country_baselines.get(country, {"total_beds": 500000, "icu_beds": 25000, "current_occupancy": 0.6, "daily_growth": 0.01})
