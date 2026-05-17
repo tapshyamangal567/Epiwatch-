@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,6 +10,7 @@ import { Activity, Sun, Moon } from "lucide-react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import NotificationCenter from "./components/NotificationCenter";
 import DemoMode from "./components/DemoMode";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 
 // Custom Hook for Theme
 function useTheme() {
@@ -73,6 +75,7 @@ export default function App() {
     <div className={`app-container ${theme}`}>
       <BrowserRouter>
         <div className="fixed top-4 right-6 z-50 flex items-center justify-center gap-3">
+          <LanguageSwitcher/>
           <DemoMode />
           <NotificationCenter />
           <button 
