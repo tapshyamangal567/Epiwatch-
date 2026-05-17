@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from "react-i18next";
 import { motion, useMotionValue, useTransform, animate, useInView, AnimatePresence } from 'framer-motion';
 import { GlobalLoadingBar, SkeletonCard, SkeletonChart } from '../components/Skeleton';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
@@ -32,11 +33,12 @@ function Counter({ from, to, duration = 1, prefix = "", suffix = "" }) {
 }
 
 export default function AIInsights() {
+  const { t, i18n } = useTranslation();
   const [messages, setMessages] = useState([
     {
       id: 1,
       sender: 'bot',
-      text: "Hello! I'm EpiWatch AI, powered by 3 epidemic prediction models. I can help you analyze outbreak risks, predict case trajectories, and understand transmission patterns. What would you like to know?",
+      text: t("ai_welcome"),
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }
   ]);
@@ -91,7 +93,8 @@ export default function AIInsights() {
     setIsLoading(true);
     
     try {
-      const data = await api.chat(text);
+      const currentLanguage = i18n.language;
+      const data = await api.chat(text, currentLanguage);
       const newBotMsg = {
         id: Date.now() + 1,
         sender: 'bot',
@@ -105,7 +108,7 @@ export default function AIInsights() {
       const errorMsg = {
         id: Date.now() + 1,
         sender: 'bot',
-        text: "Sorry, I couldn't connect to the server.",
+        text: t("server_error"),
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setMessages(prev => [...prev, errorMsg]);
@@ -445,13 +448,15 @@ export default function AIInsights() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white">EpiWatch AI Assistant</h2>
+                        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                          {t("ai_assistant")}
+                        </h2>
                   <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100/80 border border-slate-200/50">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-                    <span className="text-[10px] text-slate-600 dark:text-slate-300 font-medium tracking-wide">Online</span>
+                          <span className="text-[10px] text-slate-600 dark:text-slate-300 font-medium tracking-wide">{t("online")}</span>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Powered by epidemic prediction models</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t("powered_by_ai")}</p>
               </div>
             </div>
           </div>
@@ -580,7 +585,7 @@ export default function AIInsights() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 disabled={isLoading}
-                placeholder="Ask about any region, risk factor, or prediction... (Press Enter to send)"
+                placeholder={t("chat_placeholder")}
                 className="w-full bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-lg py-3.5 pl-4 pr-12 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-sans disabled:opacity-60"
               />
               <button 

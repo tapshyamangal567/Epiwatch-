@@ -106,9 +106,12 @@ const api = {
     }
   },
 
-  chat: async (message) => {
+  chat: async (message, language) => {
     try {
-      const response = await client.post('/api/chat', { message });
+      const response = await client.post('/api/chat', {
+        message,
+        language
+      });
       return response.data;
     } catch (error) {
       console.warn("API chat failed, falling back to mockData", error);

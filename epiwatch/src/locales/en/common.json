@@ -1,0 +1,19 @@
+{
+    "welcome": "Welcome",
+    "submit": "Submit",
+    "ask_question": "Ask a question",
+    "language": "Language",
+    "dashboard": "Dashboard",
+    "country_analysis": "Country Analysis",
+    "risk_map": "Risk Map",
+    "hotspot_detection": "Hotspot Detection",
+    "ai_insights": "AI Insights",
+    "compare": "Compare",
+    "system_online": "System Online",
+    "ai_welcome" : "Hello! I'm EpiWatch AI, powered by 3 epidemic prediction models. I can help you analyze outbreak risks, predict case trajectories, and understand transmission patterns. What would you like to know?",
+    "server_error": "Sorry, I couldn't connect to the server.",
+    "chat_placeholder": "Ask about any region, risk factor, or prediction... (Press Enter to send)",
+    "ai_assistant": "EpiWatch AI Assistant",
+    "powered_by_ai": "Powered by epidemic prediction models",
+    "online": "Online"
+}
