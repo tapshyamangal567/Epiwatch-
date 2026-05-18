@@ -179,6 +179,75 @@ export default function Dashboard() {
         window.open(url, '_blank', 'noopener,noreferrer');
       }
     };
+
+   const handleExportCSV = () => {
+    // 1. Check agar statsData available hai
+    if (!statsData || !statsData.data) {
+      alert("Data is not available yet!");
+      return;
+    }
+
+    const currentStats = statsData.data;
+
+    // 2. Report Header
+    const generateDate = new Date().toLocaleString('en-IN');
+    let csvContent = "EpiWatch Global Epidemic Report\n";
+    csvContent += `Generated On: ,${generateDate}\n`;
+    csvContent += "Data Source: ,System Live API\n\n";
+
+    // --- SECTION 1: GLOBAL SUMMARY ---
+    csvContent += "--- CURRENT GLOBAL SUMMARY ---\n";
+    csvContent += "Metric,Value\n";
+    for (const [key, value] of Object.entries(currentStats)) {
+      const cleanKey = key.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
+      csvContent += `${cleanKey},${value}\n`;
+    }
+
+    csvContent += "\n\n"; // Predictions se pehle thoda space
+
+    // --- SECTION 2: 30-DAY PREDICTIONS ---
+    // Asli 30 din ka data 'forecast' array me chhupa hai, usko nikalte hain
+    let forecastArray = [];
+    if (predictData) {
+      const pData = predictData.data || predictData;
+      // Check karte hain ki forecast array kahan hai
+      if (Array.isArray(pData.forecast)) {
+        forecastArray = pData.forecast;
+      } else if (Array.isArray(pData)) {
+        forecastArray = pData;
+      }
+    }
+
+    // Agar 30 din ka data mil gaya, toh usko table format mein daalte hain
+    if (forecastArray && forecastArray.length > 0) {
+      csvContent += "--- 30-DAY PREDICTIONS ---\n";
+      
+      // Headers nikalte hain pehle din ke data se (jaise Date, Predicted Cases, etc.)
+      const predHeaders = Object.keys(forecastArray[0])
+        .map(key => key.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase()))
+        .join(',');
+      csvContent += `${predHeaders}\n`;
+
+      // Har din ka data row-by-row add karte hain
+      forecastArray.forEach(day => {
+        const rowValues = Object.values(day).join(',');
+        csvContent += `${rowValues}\n`;
+      });
+    }
+
+    // 3. File Download Logic
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'epiwatch-full-report.csv');
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
     
   React.useEffect(() => {
     Promise.all([
@@ -264,6 +333,13 @@ export default function Dashboard() {
           className="flex items-center gap-2 px-3 py-1.5 bg-green-50 hover:bg-green-100 dark:bg-green-900/30 dark:hover:bg-green-900/50 text-green-600 dark:text-green-400 rounded-lg text-sm font-medium transition-colors"
         >
           <FaWhatsapp size={15} /> Share
+        </button>
+        {/* NAYA EXPORT BUTTON */}
+        <button
+          onClick={handleExportCSV}
+          className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+        >
+          Export CSV
         </button>
       </div>
       {/* --------------------------------- */}
