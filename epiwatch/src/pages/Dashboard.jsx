@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlobalLoadingBar, SkeletonCard, SkeletonChart } from '../components/Skeleton';
 import ExportButton, { downloadCSV } from '../components/ExportButton';
@@ -148,7 +149,106 @@ export default function Dashboard() {
   const [statsData, setStatsData] = useState(null);
   const [predictData, setPredictData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const handleShare = (platform, label, value) => {
+      const text = `Check out the latest epidemic insights on EpiWatch! ${label}: ${value}. View live at: ${window.location.href}`;
+      let url = '';
 
+      if (platform === 'twitter') {
+        url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      } else if (platform === 'whatsapp') {
+        url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      }
+
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    };
+
+    // 👇 NAYA FUNCTION FOR FULL REPORT 👇
+    const handleShareReport = (platform) => {
+      const text = `Check out the complete Global Epidemic Report and live tracking on EpiWatch! 🌍📊 View live at: ${window.location.href}`;
+      let url = '';
+
+      if (platform === 'twitter') {
+        url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      } else if (platform === 'whatsapp') {
+        url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      }
+
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    };
+
+   const handleExportCSV = () => {
+    // 1. Check agar statsData available hai
+    if (!statsData || !statsData.data) {
+      alert("Data is not available yet!");
+      return;
+    }
+
+    const currentStats = statsData.data;
+
+    // 2. Report Header
+    const generateDate = new Date().toLocaleString('en-IN');
+    let csvContent = "EpiWatch Global Epidemic Report\n";
+    csvContent += `Generated On: ,${generateDate}\n`;
+    csvContent += "Data Source: ,System Live API\n\n";
+
+    // --- SECTION 1: GLOBAL SUMMARY ---
+    csvContent += "--- CURRENT GLOBAL SUMMARY ---\n";
+    csvContent += "Metric,Value\n";
+    for (const [key, value] of Object.entries(currentStats)) {
+      const cleanKey = key.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
+      csvContent += `${cleanKey},${value}\n`;
+    }
+
+    csvContent += "\n\n"; // Predictions se pehle thoda space
+
+    // --- SECTION 2: 30-DAY PREDICTIONS ---
+    // Asli 30 din ka data 'forecast' array me chhupa hai, usko nikalte hain
+    let forecastArray = [];
+    if (predictData) {
+      const pData = predictData.data || predictData;
+      // Check karte hain ki forecast array kahan hai
+      if (Array.isArray(pData.forecast)) {
+        forecastArray = pData.forecast;
+      } else if (Array.isArray(pData)) {
+        forecastArray = pData;
+      }
+    }
+
+    // Agar 30 din ka data mil gaya, toh usko table format mein daalte hain
+    if (forecastArray && forecastArray.length > 0) {
+      csvContent += "--- 30-DAY PREDICTIONS ---\n";
+      
+      // Headers nikalte hain pehle din ke data se (jaise Date, Predicted Cases, etc.)
+      const predHeaders = Object.keys(forecastArray[0])
+        .map(key => key.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase()))
+        .join(',');
+      csvContent += `${predHeaders}\n`;
+
+      // Har din ka data row-by-row add karte hain
+      forecastArray.forEach(day => {
+        const rowValues = Object.values(day).join(',');
+        csvContent += `${rowValues}\n`;
+      });
+    }
+
+    // 3. File Download Logic
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'epiwatch-full-report.csv');
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+    
   React.useEffect(() => {
     Promise.all([
       api.globalStats(),
@@ -218,6 +318,32 @@ export default function Dashboard() {
 
       {/* 2. ALERT TOAST */}
       <AlertToast isVisible={showAlert} onClose={() => setShowAlert(false)} />
+      
+      {/* --- SHARE FULL REPORT BUTTONS --- */}
+      <div className="flex justify-end items-center gap-3 mb-4">
+        <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Share Dashboard:</span>
+        <button
+          onClick={() => handleShareReport('twitter')}
+          className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium transition-colors"
+        >
+          <FaXTwitter size={14} /> Post
+        </button>
+        <button
+          onClick={() => handleShareReport('whatsapp')}
+          className="flex items-center gap-2 px-3 py-1.5 bg-green-50 hover:bg-green-100 dark:bg-green-900/30 dark:hover:bg-green-900/50 text-green-600 dark:text-green-400 rounded-lg text-sm font-medium transition-colors"
+        >
+          <FaWhatsapp size={15} /> Share
+        </button>
+        {/* NAYA EXPORT BUTTON */}
+        <button
+          onClick={handleExportCSV}
+          className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+        >
+          Export CSV
+        </button>
+      </div>
+      {/* --------------------------------- */}
+
 
       {/* 3. STAT CARDS GRID */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -234,11 +360,30 @@ export default function Dashboard() {
             transition={{ delay: i * 0.1 }}
             whileHover={{ y: -3, scale: 1.01 }}
             className={clsx(
-              "bg-white dark:bg-[#0f172a] p-5 rounded-[14px] border border-slate-200 dark:border-slate-700/50 hover:border-slate-300 transition-colors border-t-[3px]",
+              "bg-white dark:bg-[#0f172a] p-5 rounded-[14px] border border-slate-200 dark:border-slate-700/50 hover:border-slate-300 transition-colors border-t-[3px] relative group", 
               card.topMatch
             )}
           >
-            <div className="text-[12px] text-[#7a8499] uppercase tracking-wider font-medium mb-2">{card.label}</div>
+            {/* --- NEW SHARE ICONS START --- */}
+            <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+              <button 
+                onClick={(e) => { e.stopPropagation(); handleShare('twitter', card.label, card.value); }}
+                className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                title="Share on X (Twitter)"
+              >
+                <FaXTwitter size={14} />
+              </button>
+              <button 
+                onClick={(e) => { e.stopPropagation(); handleShare('whatsapp', card.label, card.value); }}
+                className="text-slate-400 hover:text-green-500 transition-colors"
+                title="Share on WhatsApp"
+              >
+                <FaWhatsapp size={15} />
+              </button>
+            </div>
+            {/* --- NEW SHARE ICONS END --- */}
+
+            <div className="text-[12px] text-[#7a8499] uppercase tracking-wider font-medium mb-2 pr-12">{card.label}</div>
             <div className="text-[28px] font-semibold text-slate-900 dark:text-white mb-2 leading-none">{card.value}</div>
             <div className={clsx("text-[11px] font-medium flex items-center gap-1", card.dColor)}>
               {card.delta}
