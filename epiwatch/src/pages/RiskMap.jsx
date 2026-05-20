@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlobalLoadingBar, SkeletonCard, SkeletonMap, SkeletonTable } from '../components/Skeleton';
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
@@ -107,6 +107,17 @@ export default function RiskMap() {
   const [loading, setLoading] = useState(true);
   const [mapCenter, setMapCenter] = useState([20, 0]);
   const [mapZoom, setMapZoom] = useState(2);
+
+  const tableRef = useRef(null);
+
+  const scrollTable = (direction) => {
+  if (tableRef.current) {
+    tableRef.current.scrollBy({
+      left: direction === 'left' ? -300 : 300,
+      behavior: 'smooth'
+    });
+  }
+};
 
   useEffect(() => {
     const handleDemoZoom = (e) => {
@@ -222,17 +233,24 @@ export default function RiskMap() {
         <h2 className="text-[16px] font-medium text-slate-800 dark:text-slate-100 m-0">Interactive risk overlay</h2>
         
         <div style={{ height: '500px', width: '100%' }} className="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700/50 relative z-0">
-          <MapContainer 
-            center={[20, 0]} 
-            zoom={2} 
-            style={{ height: '100%', width: '100%', backgroundColor: '#f8fafc' }}
-            scrollWheelZoom={true}
-          >
+        <MapContainer 
+  center={[20, 0]} 
+  zoom={2}
+  style={{ height: '100%', width: '100%', backgroundColor: '#f8fafc' }}
+  scrollWheelZoom={true}
+  maxBounds={[
+    [-90, -180],
+    [90, 180]
+  ]}
+  maxBoundsViscosity={1.0}
+  worldCopyJump={false}
+>
             <ChangeView center={mapCenter} zoom={mapZoom} />
-            <TileLayer
-              attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
-              url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            />
+         <TileLayer
+  attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
+  url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+  noWrap={true}
+/>
             {regions.map((region) => (
               <CircleMarker
                 key={region.id}
@@ -267,7 +285,6 @@ export default function RiskMap() {
           </MapContainer>
         </div>
       </div>
-
       {/* 4. MINI STATS ROW */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
@@ -299,8 +316,34 @@ export default function RiskMap() {
           <h2 className="text-[16px] font-medium text-slate-900 dark:text-white m-0">Regional risk breakdown</h2>
         </div>
         
-        <div className="w-full overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <div className="relative">
+<div className="flex justify-end gap-2 mb-3">
+  <button
+    onClick={() => {
+      tableRef.current.scrollLeft -= 300;
+    }}
+    className="px-3 py-1 rounded bg-slate-200 dark:bg-slate-700 text-sm"
+  >
+    ←
+  </button>
+
+  <button
+    onClick={() => {
+      tableRef.current.scrollLeft += 300;
+    }}
+    className="px-3 py-1 rounded bg-slate-200 dark:bg-slate-700 text-sm"
+  >
+    →
+  </button>
+</div>
+
+<div
+  ref={tableRef}
+  className="w-full overflow-x-auto"
+  style={{ scrollBehavior: 'smooth' }}
+>
+
+<table className="min-w-[1400px] text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-700/50 text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider bg-white dark:bg-[#0f172a]">
                 <th className="p-4 font-semibold">#</th>
@@ -349,6 +392,7 @@ export default function RiskMap() {
             </tbody>
           </table>
         </div>
+      </div>
       </div>
     </motion.div>
         )}
