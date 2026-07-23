@@ -1,4 +1,4 @@
-﻿import joblib
+import joblib
 import os
 from fastapi import HTTPException
 
