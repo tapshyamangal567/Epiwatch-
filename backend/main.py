@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
+import asyncio
 from dotenv import load_dotenv
 import os
 
@@ -28,7 +29,8 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
-    load_models()
+    loop = asyncio.get_event_loop()
+    await loop.run_in_executor(None, load_models)
     print("EpiWatch API started")
 
 try:
@@ -38,7 +40,7 @@ try:
     app.include_router(risk_map.router, prefix="/api")
     app.include_router(mobility.router, prefix="/api")
     app.include_router(chatbot_router, prefix="/api")
-except NameError:
+except (NameError, AttributeError):
     print("Warning: One or more routers are missing and were not included.")    
 
 @app.get("/")
