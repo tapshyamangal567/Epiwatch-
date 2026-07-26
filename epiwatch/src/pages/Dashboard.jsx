@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlobalLoadingBar, SkeletonCard, SkeletonChart } from '../components/Skeleton';
 import ExportButton, { downloadCSV } from '../components/ExportButton';
-import { X, TrendingUp, TrendingDown, Activity, AlertTriangle } from 'lucide-react';
+import { TrendingUp, Activity } from 'lucide-react';
 import {
   ComposedChart,
   Line,
