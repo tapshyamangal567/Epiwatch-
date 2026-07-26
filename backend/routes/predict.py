@@ -13,7 +13,7 @@ class R0Input(BaseModel):
     mobility_index: float
 
 @router.get("/cases")
-def predict_cases(days: int = 30):
+def predict_cases(days: int = 7):
     """Predict future case numbers using the loaded Prophet model."""
     try:
         model = get_model('lstm_model')  # Prophet model
@@ -23,7 +23,7 @@ def predict_cases(days: int = 30):
         last_train_date = date(2022, 10, 9)
         today = date.today()
         days_gap = (today - last_train_date).days
-        periods_needed = days_gap + 7
+        periods_needed = days_gap + days
         
         future = model.make_future_dataframe(periods=periods_needed)
         
@@ -34,8 +34,8 @@ def predict_cases(days: int = 30):
         
         forecast = model.predict(future)
         
-        # Take last 7 rows of forecast
-        res = forecast.tail(7)
+        # Take last `days` rows of forecast
+        res = forecast.tail(days)
         
         predictions = []
         for _, row in res.iterrows():
