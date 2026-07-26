@@ -18,10 +18,11 @@ load_dotenv()
 app = FastAPI(title="EpiWatch API", version="1.0.0")
 
 # CORS Configuration for Deployment
+# Cannot use allow_origins=["*"] with allow_credentials=True (CORS spec violation)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Change "*" to your specific Vercel URL later in production if needed
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
