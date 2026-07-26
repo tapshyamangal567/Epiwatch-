@@ -4,14 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import os
 
-from ml.loader import load_models, is_models_loaded
-
 # Note: You need to create these modules to avoid ImportErrors
 try:
+    from ml.loader import load_models, is_models_loaded
     from routes import stats, predict, hotspots, risk_map, mobility
     from routes.chatbot import router as chatbot_router
 except ImportError:
-    pass
+    load_models = lambda: None
+    is_models_loaded = lambda: False
 
 load_dotenv()
 
