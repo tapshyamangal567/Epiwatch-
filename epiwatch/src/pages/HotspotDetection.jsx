@@ -57,18 +57,29 @@ export default function HotspotDetection() {
     return () => window.removeEventListener('demo-hotspots', handleDemoHotspots);
   }, []);
 
-  const rawHotspots = data?.hotspots || [];
+  const rawHotspots = (data?.hotspots || []).map(h => ({
+    rank: h.rank,
+    region: h.region,
+    country: h.country,
+    riskLevel: h.risk_level,
+    riskScore: h.risk_score,
+    growthRate: h.growth_rate,
+    r0: h.r0,
+    trend: h.trend,
+    confidence: h.confidence,
+    ai_insight: h.ai_insight,
+    isOutbreak: h.risk_level === 'High'
+  }));
 
   const activeHotspots = [
     { rank: 1, region: "Mumbai Metro", country: "India", riskLevel: "High", riskScore: 87, growthRate: 52.4, r0: 1.65, trend: [100, 120, 150, 180, 220, 280, 350], isOutbreak: true },
     { rank: 2, region: "São Paulo State", country: "Brazil", riskLevel: "High", riskScore: 81, growthRate: 41.2, r0: 1.52, trend: [200, 210, 225, 250, 280, 310, 330], isOutbreak: true },
     { rank: 3, region: "Gauteng", country: "South Africa", riskLevel: "High", riskScore: 76, growthRate: 35.1, r0: 1.45, trend: [50, 60, 75, 95, 120, 150, 180], isOutbreak: true },
-    ...rawHotspots.filter(h => !['Maharashtra', 'Sao Paulo'].includes(h.region)).map((h, i) => ({ ...h, rank: i + 4, riskScore: h.riskScore ? h.riskScore * 10 : (80 - i*2), isOutbreak: false }))
+    ...rawHotspots.filter(h => !['Maharashtra', 'Sao Paulo'].includes(h.region)).map((h, i) => ({ ...h, rank: i + 4, isOutbreak: false }))
   ].slice(0, 10);
 
   const filteredHotspots = activeHotspots.filter(h => filter === 'All' || h.riskLevel === filter || (filter === 'High' && h.riskLevel === 'Critical'));
 
-  // Generate dynamic alerts for regions with >40% growth in 5 days
   const activeAlerts = activeHotspots
     .filter(h => h.growthRate >= 40)
     .map(h => ({
