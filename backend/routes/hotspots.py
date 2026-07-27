@@ -67,7 +67,7 @@ def get_hotspots():
 
     return {
         "status": "success",
-        "model_used": "RandomForestClassifier",
+        "model_used": "XGBoost",
         "total": len(HOTSPOT_DATA),
         "active_outbreaks": active_outbreaks,
         "hotspots": hotspots
