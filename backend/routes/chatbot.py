@@ -215,7 +215,6 @@ def process_message(message: str) -> dict:
     
     return handle_unknown(message)
 
-@router.post("")
 @router.post("/")
 def chat_endpoint(request: ChatRequest) -> ChatResponse:
     result = process_message(request.message)
