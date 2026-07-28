@@ -123,7 +123,10 @@ export default function RiskMap() {
 
   useEffect(() => {
     fetch('http://127.0.0.1:8000/api/risk_map/')
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error('Failed to fetch risk map data');
+        return r.json();
+      })
       .then(data => {
         setRegions(data.regions || data || FALLBACK);
         setLoading(false);

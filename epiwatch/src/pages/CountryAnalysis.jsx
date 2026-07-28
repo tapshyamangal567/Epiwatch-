@@ -352,6 +352,7 @@ export default function CountryAnalysis() {
         api.hospitalLoad(formattedCountryName)
       ]);
       
+      if (!casesRes.ok) throw new Error(`API error: ${casesRes.status}`);
       const data = await casesRes.json();
       setCountryData(data);
       if (data.forecast) setForecastData(data.forecast);
