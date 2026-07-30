@@ -192,7 +192,7 @@ export default function TimelineSlider() {
             max="2199" 
             step="1" 
             value={sliderValue}
-            onChange={(e) => setSliderValue(parseInt(e.target.value))}
+            onChange={(e) => setSliderValue(parseInt(e.target.value, 10))}
             className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             style={{
               background: `linear-gradient(to right, #3b82f6 ${(sliderValue / 2199) * 100}%, #e2e8f0 ${(sliderValue / 2199) * 100}%)`
