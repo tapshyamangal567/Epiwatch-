@@ -383,12 +383,12 @@ export default function CountryAnalysis() {
 
   const updateSimulation = (val) => {
     const currentCountry = countryData || COUNTRY_STATIC[selectedCountry] || COUNTRY_STATIC['india'];
-    const cCases = parseInt(currentCountry.cases || 0);
+    const cCases = parseInt(currentCountry.cases || 0, 10);
     const cGrowth = parseFloat(currentCountry.growth || 0);
     const cR0 = parseFloat(currentCountry.r0 || 0);
 
     const fakeBase = generateCountryHistory(cCases, cGrowth, cR0);
-    const cData = fakeBase.map((item, i) => {
+    const cData = (fakeBase ?? []).map((item, i) => {
       if (i >= 23 && forecastData[i - 23]) {
         return {
           ...item,
@@ -412,16 +412,16 @@ export default function CountryAnalysis() {
 
   const currentCountry = countryData || COUNTRY_STATIC[selectedCountry] || COUNTRY_STATIC['india'];
 
-  const cCases = parseInt(currentCountry.cases || 0);
+  const cCases = parseInt(currentCountry.cases || 0, 10);
   const cGrowth = parseFloat(currentCountry.growth || 0);
   const cR0 = parseFloat(currentCountry.r0 || 0);
   const cRisk = parseFloat(currentCountry.risk || 0);
-  const cVacc = parseInt(currentCountry.vacc || 0);
+  const cVacc = parseInt(currentCountry.vacc || 0, 10);
   const cColor = currentCountry.color || "#ef4444";
   const cName = currentCountry.name || (selectedCountry.charAt(0).toUpperCase() + selectedCountry.slice(1));
 
   const fakeBase = generateCountryHistory(cCases, cGrowth, cR0);
-  const chartData = fakeBase.map((item, i) => {
+  const chartData = (fakeBase ?? []).map((item, i) => {
     if (i >= 23 && forecastData[i - 23]) {
       return {
         ...item,
@@ -908,7 +908,7 @@ export default function CountryAnalysis() {
                 min="0" 
                 max="80" 
                 value={mobilityValue}
-                onChange={(e) => setMobilityValue(parseInt(e.target.value))}
+                onChange={(e) => setMobilityValue(parseInt(e.target.value, 10))}
                 className="flex-1 h-2 bg-white3 rounded-lg appearance-none cursor-pointer accent-accent"
                 style={{
                   background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${(mobilityValue/80)*100}%, #e2e8f0 ${(mobilityValue/80)*100}%, #e2e8f0 100%)`
@@ -1004,7 +1004,7 @@ export default function CountryAnalysis() {
                 type="range" 
                 min="0" max="30" step="1" 
                 value={vaccIncrease}
-                onChange={(e) => setVaccIncrease(parseInt(e.target.value))}
+                onChange={(e) => setVaccIncrease(parseInt(e.target.value, 10))}
                 className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"
                 style={{
                   background: `linear-gradient(to right, #10b981 0%, #10b981 ${(vaccIncrease/30)*100}%, #e2e8f0 ${(vaccIncrease/30)*100}%, #e2e8f0 100%)`
