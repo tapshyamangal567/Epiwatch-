@@ -421,7 +421,7 @@ export default function CountryAnalysis() {
   const cName = currentCountry.name || (selectedCountry.charAt(0).toUpperCase() + selectedCountry.slice(1));
 
   const fakeBase = generateCountryHistory(cCases, cGrowth, cR0);
-  const chartData = fakeBase.map((item, i) => {
+  const chartData = (fakeBase ?? []).map((item, i) => {
     if (i >= 23 && forecastData[i - 23]) {
       return {
         ...item,
