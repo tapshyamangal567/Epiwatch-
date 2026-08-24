@@ -160,3 +160,6 @@ npm run dev
   <p><i>EpiWatch — Predicting tomorrow's outbreaks, today.</i></p>
   <p>Built for the <b>CodeCure AI Hackathon (Track C)</b></p>
 </div>
+## Code of Conduct
+
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
